@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Энергоскан — Wireframe все страницы</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #fff; }
+
+/* каждая страница — ровно 1440px, высота по контенту */
+.page {
+  width: 1440px;
+  background: #fff;
+  border-bottom: 4px solid #333;
+  position: relative;
+}
+.page-marker {
+  position: absolute;
+  top: 0; left: 0;
+  background: #333;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 3px 10px;
+  letter-spacing: .5px;
+  z-index: 10;
+}
+
+/* === ОБЩИЕ УТИЛИТЫ === */
+.img-ph {
+  background: #d0d0d0;
+  border: 1px solid #bbb;
+  display: flex; align-items: center; justify-content: center;
+  color: #999; font-size: 11px; font-style: italic;
+}
+.icon-ph { background: #c8c8c8; border-radius: 50%; border: 1px solid #aaa; flex-shrink: 0; }
+.rect-ph { background: #c8c8c8; border: 1px solid #aaa; }
+.btn  { background: #888; color: #fff; font-size: 11px; padding: 9px 22px; border-radius: 2px; display: inline-block; }
+.btn-o{ background: #fff; color: #555; font-size: 11px; padding: 9px 22px; border-radius: 2px; border: 1px solid #888; display: inline-block; }
+.btn-sm  { background: #888; color: #fff; font-size: 10px; padding: 6px 14px; border-radius: 2px; display: inline-block; }
+.btn-o-sm{ background: #fff; color: #555; font-size: 10px; padding: 6px 14px; border-radius: 2px; border: 1px solid #888; display: inline-block; }
+.link    { font-size: 11px; color: #555; text-decoration: underline; }
+.link-sm { font-size: 10px; color: #555; text-decoration: underline; }
+.sec-h   { font-size: 18px; font-weight: bold; color: #111; border-left: 4px solid #888; padding-left: 10px; margin-bottom: 20px; }
+.sec     { padding: 36px 100px; border-bottom: 1px solid #ddd; }
+.sec-gray{ background: #f5f5f5; }
+.sec-mid { background: #e4e4e4; }
+.tag     { background: #e8e8e8; border: 1px solid #ccc; font-size: 10px; padding: 4px 14px; border-radius: 20px; color: #444; display: inline-block; }
+.tag.on  { background: #888; color: #fff; border-color: #888; }
+.dot     { width: 6px; height: 6px; background: #888; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+input, textarea, select {
+  border: 1px solid #bbb; background: #fff; padding: 9px 12px;
+  font-size: 11px; outline: none; font-family: Arial, sans-serif; width: 100%;
+}
+textarea { resize: none; }
+
+/* === HEADER (переиспользуется) === */
+.hdr { background: #e8e8e8; border-bottom: 1px solid #aaa; padding: 14px 100px; display: flex; align-items: center; gap: 16px; }
+.logo-block { display: flex; flex-direction: column; gap: 3px; }
+.logo-box   { background: #888; padding: 6px 16px; font-size: 13px; color: #fff; font-weight: bold; text-align: center; border-radius: 2px; }
+.logo-sub   { font-size: 9px; color: #666; text-align: center; }
+.nav-links  { display: flex; gap: 1px; flex: 1; justify-content: center; }
+.nav-links span { font-size: 11px; color: #333; padding: 7px 16px; border: 1px solid #ccc; background: #f5f5f5; white-space: nowrap; }
+.nav-links span.on { background: #888; color: #fff; border-color: #888; }
+.hdr-right  { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 190px; }
+.bc { padding: 10px 100px; font-size: 11px; color: #bbb; background: #fafafa; border-bottom: 1px solid #eee; }
+.bc span { color: #555; }
+
+/* === FOOTER (переиспользуется) === */
+.ftr { background: #555; padding: 30px 100px; display: flex; gap: 48px; }
+.ftr-col { flex: 1; }
+.ftr-t { font-size: 10px; color: #ddd; font-weight: bold; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .5px; }
+.ftr-l { display: block; font-size: 10px; color: #bbb; margin-bottom: 5px; }
+.ftr-b { background: #333; padding: 10px 100px; display: flex; justify-content: space-between; }
+.ftr-copy { font-size: 10px; color: #888; }
+
+/* === СЕТКИ === */
+.g2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+.g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.g6 { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; }
+.row  { display: flex; }
+.rowg { display: flex; gap: 28px; }
+.f1   { flex: 1; }
+
+/* === КОМПОНЕНТЫ === */
+.step { flex: 1; border: 1px solid #ccc; background: #fff; padding: 20px; text-align: center; border-right: none; }
+.step:last-child { border-right: 1px solid #ccc; }
+.step-n { font-size: 32px; font-weight: bold; color: #d8d8d8; margin-bottom: 8px; }
+
+.prod-card { border: 1px solid #ccc; background: #fff; }
+.prod-body { padding: 12px; }
+.prod-name { font-size: 12px; font-weight: bold; color: #222; margin-bottom: 5px; line-height: 1.3; }
+.prod-desc { font-size: 10px; color: #888; margin-bottom: 10px; line-height: 1.4; }
+.prod-art  { font-size: 10px; color: #ccc; margin-bottom: 5px; }
+
+.news-card { border: 1px solid #ccc; background: #fff; }
+.news-body { padding: 14px; }
+
+.tabs { display: flex; border-bottom: 1px solid #ccc; margin-bottom: 20px; }
+.tab  { padding: 10px 20px; font-size: 11px; color: #999; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab.on { color: #222; border-bottom-color: #888; font-weight: bold; }
+
+.sdbar { width: 260px; flex-shrink: 0; }
+.sdbar-menu { border: 1px solid #ccc; }
+.sdbar-item { padding: 10px 16px; font-size: 11px; color: #333; border-bottom: 1px solid #eee; }
+.sdbar-item.on { background: #888; color: #fff; }
+.sdbar-sub  { padding: 7px 16px 7px 28px; font-size: 10px; color: #888; border-bottom: 1px solid #eee; background: #fafafa; }
+
+.badge-g { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 10px; background: #e0e0e0; color: #555; border: 1px solid #ccc; }
+.badge-d { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 10px; background: #888; color: #fff; }
+
+.pag { display: flex; gap: 4px; justify-content: center; margin-top: 24px; }
+.pg  { width: 34px; height: 34px; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #555; }
+.pg.on { background: #888; color: #fff; border-color: #888; }
+
+table { width: 100%; border-collapse: collapse; font-size: 11px; }
+th { background: #e8e8e8; padding: 10px 12px; text-align: left; color: #555; font-weight: bold; border: 1px solid #ccc; }
+td { padding: 10px 12px; border: 1px solid #e0e0e0; color: #333; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* cta row */
+.cta-row { display: flex; gap: 14px; align-items: center; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- СТРАНИЦА 1 · ГЛАВНАЯ -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page" id="p1">
+<div class="page-marker">01 · ГЛАВНАЯ</div>
+
+<div class="hdr">
+  <div class="logo-block"><div class="logo-box">ЭНЕРГОСКАН</div><div class="logo-sub">Завод электротехнического оборудования</div></div>
+  <div class="nav-links"><span class="on">О заводе</span><span>Каталог</span><span>Услуги</span><span>Учебный центр</span><span>Новости</span><span>Контакты</span></div>
+  <div class="hdr-right"><div style="font-size:14px;font-weight:bold;color:#222;">8 800 101-19-46</div><div class="btn">Оставить заявку</div></div>
+</div>
+
+<!-- Первый экран -->
+<div class="sec" style="padding-bottom:0;">
+  <div class="rowg" style="margin-bottom:0;">
+    <div class="f1" style="padding-bottom:36px;">
+      <div style="font-size:34px;font-weight:bold;color:#111;margin-bottom:14px;line-height:1.2;">Завод Энергоскан</div>
+      <div style="font-size:14px;color:#444;margin-bottom:10px;line-height:1.6;max-width:560px;">Производство электротехнических лабораторий, диагностических систем и оборудования для испытаний и измерений</div>
+      <div style="font-size:12px;color:#888;margin-bottom:26px;line-height:1.7;max-width:540px;">Разрабатываем, производим и поставляем оборудование для энергетики, промышленных предприятий, электролабораторий и сервисных организаций</div>
+      <div class="row" style="gap:12px;"><div class="btn">Перейти в каталог</div><div class="btn-o">Получить консультацию</div></div>
+    </div>
+    <div style="flex:0 0 560px;"><div class="img-ph" style="height:320px;">Фото производства / оборудование / схема</div></div>
+  </div>
+  <div class="row" style="border-top:1px solid #ddd;">
+    <div style="flex:1;padding:14px 20px;border-right:1px solid #ddd;display:flex;align-items:center;gap:10px;"><div class="icon-ph" style="width:22px;height:22px;"></div><div style="font-size:12px;font-weight:bold;color:#333;">Собственное производство</div></div>
+    <div style="flex:1;padding:14px 20px;border-right:1px solid #ddd;display:flex;align-items:center;gap:10px;"><div class="icon-ph" style="width:22px;height:22px;"></div><div style="font-size:12px;font-weight:bold;color:#333;">Инженерная экспертиза</div></div>
+    <div style="flex:1;padding:14px 20px;display:flex;align-items:center;gap:10px;"><div class="icon-ph" style="width:22px;height:22px;"></div><div style="font-size:12px;font-weight:bold;color:#333;">Обучение и сервис</div></div>
+  </div>
+</div>
+
+<!-- Основные направления -->
+<div class="sec">
+  <div class="sec-h">Основные направления продукции</div>
+  <div class="g3">
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:40px;height:40px;margin-bottom:12px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;">Электротехнические лаборатории</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Передвижные и стационарные для испытаний и диагностики</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:40px;height:40px;margin-bottom:12px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;">Высоковольтные испытательные установки</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Для испытания изоляции кабелей и оборудования</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:40px;height:40px;margin-bottom:12px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;">Приборы для поиска повреждений кабеля</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Рефлектометры, генераторы, трассоискатели</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:40px;height:40px;margin-bottom:12px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;">Оборудование для испытаний и измерений</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Приборы для электроизмерительных задач</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:40px;height:40px;margin-bottom:12px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;">Системы диагностики и контроля</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Мониторинг, РЗиА, диагностика подстанций</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:40px;height:40px;margin-bottom:12px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;">Комплексные решения для энергослужб</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Полный комплект оборудования под задачу</div><div class="link-sm">Подробнее →</div></div>
+  </div>
+</div>
+
+<!-- О заводе -->
+<div class="sec sec-gray">
+  <div class="rowg" style="align-items:stretch;">
+    <div class="f1">
+      <div class="sec-h">О заводе</div>
+      <div style="font-size:12px;color:#444;line-height:1.8;margin-bottom:12px;">Энергоскан — производственная компания, специализирующаяся на разработке и выпуске оборудования для испытаний, диагностики и технического обслуживания объектов электроэнергетики.</div>
+      <div style="font-size:12px;color:#444;line-height:1.8;margin-bottom:22px;">Мы объединяем инженерную экспертизу, производство, внедрение, обучение и техническую поддержку, чтобы заказчик получал готовое рабочее решение.</div>
+      <div class="btn-o">Подробнее о заводе</div>
+    </div>
+    <div style="flex:0 0 560px;"><div class="img-ph" style="height:100%;min-height:200px;">Фото производства / цеха / сборки</div></div>
+  </div>
+</div>
+
+<!-- Преимущества -->
+<div class="sec">
+  <div class="sec-h">Почему выбирают Энергоскан</div>
+  <div class="g3">
+    <div style="border:1px solid #ccc;padding:16px;background:#f9f9f9;display:flex;gap:14px;"><div class="icon-ph" style="width:36px;height:36px;margin-top:2px;"></div><div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Собственное производство</div><div style="font-size:10px;color:#888;line-height:1.5;">Полный цикл от разработки до выпуска в Екатеринбурге</div></div></div>
+    <div style="border:1px solid #ccc;padding:16px;background:#f9f9f9;display:flex;gap:14px;"><div class="icon-ph" style="width:36px;height:36px;margin-top:2px;"></div><div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Разработка под задачи заказчика</div><div style="font-size:10px;color:#888;line-height:1.5;">Нестандартные конфигурации под требования</div></div></div>
+    <div style="border:1px solid #ccc;padding:16px;background:#f9f9f9;display:flex;gap:14px;"><div class="icon-ph" style="width:36px;height:36px;margin-top:2px;"></div><div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Пусконаладка и обучение</div><div style="font-size:10px;color:#888;line-height:1.5;">Выездные специалисты, запуск на объекте</div></div></div>
+    <div style="border:1px solid #ccc;padding:16px;background:#f9f9f9;display:flex;gap:14px;"><div class="icon-ph" style="width:36px;height:36px;margin-top:2px;"></div><div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Сервисная поддержка</div><div style="font-size:10px;color:#888;line-height:1.5;">Гарантия 24 месяца, ремонт и сопровождение</div></div></div>
+    <div style="border:1px solid #ccc;padding:16px;background:#f9f9f9;display:flex;gap:14px;"><div class="icon-ph" style="width:36px;height:36px;margin-top:2px;"></div><div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Поставка по России и СНГ</div><div style="font-size:10px;color:#888;line-height:1.5;">Транспортировка, документация, таможня</div></div></div>
+    <div style="border:1px solid #ccc;padding:16px;background:#f9f9f9;display:flex;gap:14px;"><div class="icon-ph" style="width:36px;height:36px;margin-top:2px;"></div><div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Опыт с энергопредприятиями</div><div style="font-size:10px;color:#888;line-height:1.5;">Более 12 лет, сотни поставок для сетевых компаний</div></div></div>
+  </div>
+</div>
+
+<!-- Популярная продукция -->
+<div class="sec sec-gray">
+  <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px;"><div class="sec-h" style="margin-bottom:0;">Популярная продукция</div><div class="link">Смотреть весь каталог →</div></div>
+  <div class="row" style="gap:8px;margin-bottom:20px;"><div class="tag on">Все</div><div class="tag">Лаборатории</div><div class="tag">Установки</div><div class="tag">Приборы</div><div class="tag">Диагностика</div></div>
+  <div class="g4">
+    <div class="prod-card"><div class="img-ph" style="height:130px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-name">Передвижная электролаборатория</div><div class="prod-desc">На базе автомобиля, до 110 кВ</div><div class="btn-sm">Смотреть подробнее</div></div></div>
+    <div class="prod-card"><div class="img-ph" style="height:130px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-name">Высоковольтная испытательная установка</div><div class="prod-desc">До 200 кВ, компактное исполнение</div><div class="btn-sm">Смотреть подробнее</div></div></div>
+    <div class="prod-card"><div class="img-ph" style="height:130px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-name">Прибор поиска кабельных повреждений</div><div class="prod-desc">Рефлектометр, диапазон до 32 км</div><div class="btn-sm">Смотреть подробнее</div></div></div>
+    <div class="prod-card"><div class="img-ph" style="height:130px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-name">Диагностический измерительный комплекс</div><div class="prod-desc">Для подстанций и трансформаторов</div><div class="btn-sm">Смотреть подробнее</div></div></div>
+  </div>
+  <div style="text-align:center;margin-top:22px;"><div class="btn-o">Смотреть весь каталог</div></div>
+</div>
+
+<!-- Услуги -->
+<div class="sec">
+  <div class="sec-h">Услуги</div>
+  <div class="g3">
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:36px;height:36px;margin-bottom:10px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Проектирование решений</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Разработка ТЗ, подбор состава оборудования</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:36px;height:36px;margin-bottom:10px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Подбор оборудования</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Консультация специалиста, КП</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:36px;height:36px;margin-bottom:10px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Пусконаладка</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Выезд специалиста, установка и настройка</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:36px;height:36px;margin-bottom:10px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Испытания и диагностика</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Проведение испытаний собственным оборудованием</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:36px;height:36px;margin-bottom:10px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Обучение персонала</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Практические программы при УТЦ</div><div class="link-sm">Подробнее →</div></div>
+    <div style="border:1px solid #ccc;padding:18px;"><div class="icon-ph" style="width:36px;height:36px;margin-bottom:10px;"></div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:5px;">Сервисное обслуживание</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Гарантийный и постгарантийный ремонт</div><div class="link-sm">Подробнее →</div></div>
+  </div>
+</div>
+
+<!-- Решения для клиентов -->
+<div class="sec sec-gray">
+  <div class="sec-h">Решения для разных задач</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div style="border:1px solid #ccc;background:#fff;padding:16px 22px;display:flex;gap:24px;align-items:center;">
+      <div style="flex:0 0 220px;"><div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:6px;">Для электросетевых компаний</div><div style="font-size:10px;color:#888;line-height:1.5;">Лаборатории для испытания кабельных линий и оборудования подстанций</div></div>
+      <div style="flex:1;border-left:1px solid #e0e0e0;padding-left:22px;font-size:10px;color:#666;line-height:2;">— Передвижные лаборатории<br>— Системы диагностики подстанций<br>— Приборы РЗиА</div>
+      <div class="btn-o-sm">Подобрать решение</div>
+    </div>
+    <div style="border:1px solid #ccc;background:#fff;padding:16px 22px;display:flex;gap:24px;align-items:center;">
+      <div style="flex:0 0 220px;"><div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:6px;">Для промышленных предприятий</div><div style="font-size:10px;color:#888;line-height:1.5;">Оборудование для обслуживания электрохозяйства цехов</div></div>
+      <div style="flex:1;border-left:1px solid #e0e0e0;padding-left:22px;font-size:10px;color:#666;line-height:2;">— Электроизмерительные приборы<br>— Испытательные установки<br>— Комплексное оснащение</div>
+      <div class="btn-o-sm">Подобрать решение</div>
+    </div>
+    <div style="border:1px solid #ccc;background:#fff;padding:16px 22px;display:flex;gap:24px;align-items:center;">
+      <div style="flex:0 0 220px;"><div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:6px;">Для сервисных лабораторий</div><div style="font-size:10px;color:#888;line-height:1.5;">Специализированные комплекты под аккредитацию</div></div>
+      <div style="flex:1;border-left:1px solid #e0e0e0;padding-left:22px;font-size:10px;color:#666;line-height:2;">— Оснащение передвижных лабораторий<br>— Оборудование НК<br>— Системы мониторинга</div>
+      <div class="btn-o-sm">Подобрать решение</div>
+    </div>
+  </div>
+</div>
+
+<!-- Учебный центр -->
+<div class="sec">
+  <div class="rowg" style="align-items:stretch;">
+    <div class="f1">
+      <div class="sec-h">Учебно-технический центр</div>
+      <div style="font-size:12px;color:#444;line-height:1.8;margin-bottom:14px;">Проводим обучение специалистов по эксплуатации, испытаниям, диагностике и применению оборудования.</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px;">
+        <div class="row" style="gap:8px;align-items:flex-start;"><div class="dot"></div><div style="font-size:12px;color:#444;">Программы обучения</div></div>
+        <div class="row" style="gap:8px;align-items:flex-start;"><div class="dot"></div><div style="font-size:12px;color:#444;">Практические занятия</div></div>
+        <div class="row" style="gap:8px;align-items:flex-start;"><div class="dot"></div><div style="font-size:12px;color:#444;">Повышение квалификации</div></div>
+        <div class="row" style="gap:8px;align-items:flex-start;"><div class="dot"></div><div style="font-size:12px;color:#444;">Консультации специалистов</div></div>
+      </div>
+      <div class="btn">Смотреть программы</div>
+    </div>
+    <div style="flex:0 0 560px;"><div class="img-ph" style="height:100%;min-height:200px;">Фото аудитории / процесса обучения</div></div>
+  </div>
+</div>
+
+<!-- Этапы работы -->
+<div class="sec sec-gray">
+  <div class="sec-h">Как мы работаем</div>
+  <div class="row">
+    <div class="step"><div class="step-n">01</div><div style="font-size:12px;font-weight:bold;color:#222;">Получаем заявку</div></div>
+    <div class="step"><div class="step-n">02</div><div style="font-size:12px;font-weight:bold;color:#222;">Уточняем задачу</div></div>
+    <div class="step"><div class="step-n">03</div><div style="font-size:12px;font-weight:bold;color:#222;">Подбираем решение</div></div>
+    <div class="step"><div class="step-n">04</div><div style="font-size:12px;font-weight:bold;color:#222;">Производим и поставляем</div></div>
+    <div class="step"><div class="step-n">05</div><div style="font-size:12px;font-weight:bold;color:#222;">Запускаем и сопровождаем</div></div>
+  </div>
+</div>
+
+<!-- Нам доверяют -->
+<div class="sec">
+  <div class="sec-h">Нам доверяют</div>
+  <div class="g6"><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div></div>
+</div>
+
+<!-- Новости -->
+<div class="sec sec-gray">
+  <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:22px;"><div class="sec-h" style="margin-bottom:0;">Новости и статьи</div><div class="link">Все новости →</div></div>
+  <div class="g3">
+    <div class="news-card"><div class="img-ph" style="height:120px;border-bottom:1px solid #ccc;">Image</div><div class="news-body"><div style="font-size:10px;color:#bbb;margin-bottom:4px;">26 марта 2026</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;line-height:1.3;">Измерение диэлектрических параметров: Тангенс-10R и Тангенс-12</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Обязательная процедура при испытаниях трансформаторов...</div><div class="link-sm">Читать →</div></div></div>
+    <div class="news-card"><div class="img-ph" style="height:120px;border-bottom:1px solid #ccc;">Image</div><div class="news-body"><div style="font-size:10px;color:#bbb;margin-bottom:4px;">10 марта 2026</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;line-height:1.3;">Измерение сопротивления обмоток: почему простой замер даёт ложные результаты</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">Кажущаяся простота — причина ошибок...</div><div class="link-sm">Читать →</div></div></div>
+    <div class="news-card"><div class="img-ph" style="height:120px;border-bottom:1px solid #ccc;">Image</div><div class="news-body"><div style="font-size:10px;color:#bbb;margin-bottom:4px;">6 марта 2026</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;line-height:1.3;">Новинки каталога 2026: обновлённые серии высоковольтных установок</div><div style="font-size:10px;color:#888;margin-bottom:8px;line-height:1.5;">В каталог добавлены новые модели...</div><div class="link-sm">Читать →</div></div></div>
+  </div>
+  <div style="text-align:center;margin-top:22px;"><div class="btn-o">Все новости</div></div>
+</div>
+
+<!-- Форма заявки -->
+<div class="sec sec-mid">
+  <div class="rowg">
+    <div class="f1"><div class="sec-h">Подберём оборудование под вашу задачу</div><div style="font-size:12px;color:#555;line-height:1.8;">Оставьте заявку, и специалисты Энергоскан свяжутся с вами, помогут подобрать оборудование и ответят на технические вопросы.</div></div>
+    <div class="f1" style="display:flex;flex-direction:column;gap:10px;"><input placeholder="Имя"><input placeholder="Телефон"><input placeholder="Email"><textarea style="height:60px;" placeholder="Комментарий"></textarea><div class="row" style="align-items:center;gap:14px;"><div class="btn">Отправить заявку</div><div style="font-size:10px;color:#888;line-height:1.5;">Нажимая кнопку, вы соглашаетесь<br>на обработку персональных данных</div></div></div>
+  </div>
+</div>
+
+<!-- Контакты (кратко) -->
+<div class="sec">
+  <div class="rowg">
+    <div class="f1">
+      <div class="sec-h">Контакты</div>
+      <div style="font-size:12px;color:#444;line-height:2.4;"><span style="color:#bbb;display:inline-block;width:90px;">Адрес:</span>г. Екатеринбург, ул. Шейнкмана, д. 9, оф. 81<br><span style="color:#bbb;display:inline-block;width:90px;">Телефон:</span>8 800 101-19-46<br><span style="color:#bbb;display:inline-block;width:90px;">Email:</span>sales1@energoskan.ru<br><span style="color:#bbb;display:inline-block;width:90px;">Режим:</span>Пн–Пт, 9:00–18:00</div>
+      <div class="btn-o" style="margin-top:18px;">Написать нам</div>
+    </div>
+    <div style="flex:0 0 560px;"><div class="img-ph" style="height:190px;">Карта</div></div>
+  </div>
+</div>
+
+<div class="ftr">
+  <div class="ftr-col" style="flex:0 0 210px;"><div class="logo-box" style="margin-bottom:10px;">ЭНЕРГОСКАН</div><div style="font-size:10px;color:#bbb;line-height:1.6;">Завод электротехнического оборудования. Производство, поставки, сервис.</div></div>
+  <div class="ftr-col"><div class="ftr-t">Меню</div><a class="ftr-l">О заводе</a><a class="ftr-l">Каталог</a><a class="ftr-l">Услуги</a><a class="ftr-l">Учебный центр</a><a class="ftr-l">Новости</a><a class="ftr-l">Контакты</a></div>
+  <div class="ftr-col"><div class="ftr-t">Каталог</div><a class="ftr-l">Лаборатории</a><a class="ftr-l">Установки</a><a class="ftr-l">Приборы</a><a class="ftr-l">Диагностика</a></div>
+  <div class="ftr-col"><div class="ftr-t">Контакты</div><div style="font-size:10px;color:#bbb;line-height:1.9;">г. Екатеринбург<br>8 800 101-19-46<br>sales1@energoskan.ru</div></div>
+</div>
+<div class="ftr-b"><div class="ftr-copy">© 2026 Завод Энергоскан. Все права защищены.</div><div class="ftr-copy">Политика конфиденциальности</div></div>
+</div><!-- /page 1 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- СТРАНИЦА 2 · КАТАЛОГ -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page" id="p2">
+<div class="page-marker">02 · КАТАЛОГ</div>
+<div class="hdr"><div class="logo-block"><div class="logo-box">ЭНЕРГОСКАН</div><div class="logo-sub">Завод электротехнического оборудования</div></div><div class="nav-links"><span>О заводе</span><span class="on">Каталог</span><span>Услуги</span><span>Учебный центр</span><span>Новости</span><span>Контакты</span></div><div class="hdr-right"><div style="font-size:14px;font-weight:bold;color:#222;">8 800 101-19-46</div><div class="btn">Оставить заявку</div></div></div>
+<div class="bc">Главная / <span>Каталог</span></div>
+<div class="sec">
+  <div style="font-size:26px;font-weight:bold;color:#111;margin-bottom:26px;">Каталог продукции</div>
+  <div class="rowg" style="align-items:flex-start;">
+    <div class="sdbar">
+      <div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:10px;">Категории</div>
+      <div class="sdbar-menu">
+        <div class="sdbar-item on">Все категории</div>
+        <div class="sdbar-item">Электротехнические лаборатории</div>
+        <div class="sdbar-sub">Передвижные</div><div class="sdbar-sub">Стационарные</div>
+        <div class="sdbar-item">Высоковольтные установки</div>
+        <div class="sdbar-item">Приборы для кабелей</div>
+        <div class="sdbar-sub">Рефлектометры</div><div class="sdbar-sub">Трассоискатели</div>
+        <div class="sdbar-item">Системы диагностики</div>
+        <div class="sdbar-item">Оборудование НК</div>
+        <div class="sdbar-item">Электроизмерительные приборы</div>
+      </div>
+      <div style="margin-top:22px;"><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:10px;">Фильтры</div>
+        <div style="border:1px solid #ccc;padding:14px;background:#f9f9f9;">
+          <div style="font-size:11px;font-weight:bold;color:#555;margin-bottom:8px;">Напряжение, кВ</div>
+          <div class="row" style="gap:6px;margin-bottom:14px;"><input style="width:90px;padding:6px 8px;font-size:10px;" placeholder="от"><input style="width:90px;padding:6px 8px;font-size:10px;" placeholder="до"></div>
+          <div style="font-size:11px;font-weight:bold;color:#555;margin-bottom:8px;">Исполнение</div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
+            <label style="font-size:11px;color:#444;display:flex;gap:7px;align-items:center;"><div class="rect-ph" style="width:14px;height:14px;border-radius:2px;flex-shrink:0;"></div>Передвижное</label>
+            <label style="font-size:11px;color:#444;display:flex;gap:7px;align-items:center;"><div class="rect-ph" style="width:14px;height:14px;border-radius:2px;flex-shrink:0;"></div>Переносное</label>
+            <label style="font-size:11px;color:#444;display:flex;gap:7px;align-items:center;"><div class="rect-ph" style="width:14px;height:14px;border-radius:2px;flex-shrink:0;"></div>Стационарное</label>
+          </div>
+          <div class="btn" style="width:100%;text-align:center;display:block;">Применить</div>
+        </div>
+      </div>
+    </div>
+    <div class="f1">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <div style="font-size:14px;font-weight:bold;color:#111;">Все категории <span style="font-size:12px;color:#bbb;font-weight:normal;">(48 товаров)</span></div>
+        <div class="row" style="gap:10px;align-items:center;"><div style="font-size:11px;color:#888;">Сортировка:</div><select style="width:170px;padding:6px;font-size:11px;"><option>По популярности</option><option>По цене</option><option>По новизне</option></select></div>
+      </div>
+      <div class="g3">
+        <div class="prod-card"><div class="img-ph" style="height:150px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-art">Арт. ЭЛ-101</div><div class="prod-name">Передвижная электролаборатория ЭЛ-101</div><div class="prod-desc">На базе ГАЗель NEXT, испытания до 35 кВ</div><div class="btn-sm">Подробнее</div></div></div>
+        <div class="prod-card"><div class="img-ph" style="height:150px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-art">Арт. ЭЛ-202</div><div class="prod-name">Передвижная электролаборатория ЭЛ-202</div><div class="prod-desc">На базе Ford Transit, до 110 кВ</div><div class="btn-sm">Подробнее</div></div></div>
+        <div class="prod-card"><div class="img-ph" style="height:150px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-art">Арт. ВУ-50</div><div class="prod-name">Высоковольтная установка ВУ-50</div><div class="prod-desc">50 кВ, переносное исполнение</div><div class="btn-sm">Подробнее</div></div></div>
+        <div class="prod-card"><div class="img-ph" style="height:150px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-art">Арт. ВУ-200</div><div class="prod-name">Высоковольтная установка ВУ-200</div><div class="prod-desc">До 200 кВ, компактное исполнение</div><div class="btn-sm">Подробнее</div></div></div>
+        <div class="prod-card"><div class="img-ph" style="height:150px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-art">Арт. РФ-32</div><div class="prod-name">Рефлектометр РФ-32</div><div class="prod-desc">Поиск повреждений, до 32 км</div><div class="btn-sm">Подробнее</div></div></div>
+        <div class="prod-card"><div class="img-ph" style="height:150px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-art">Арт. ТГ-10</div><div class="prod-name">Тангенс-10R</div><div class="prod-desc">Измерение tgδ и ёмкости изоляции</div><div class="btn-sm">Подробнее</div></div></div>
+        <div class="prod-card"><div class="img-ph" style="height:150px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-art">Арт. МК-01</div><div class="prod-name">Диагностический комплекс МК-01</div><div class="prod-desc">Для диагностики оборудования подстанций</div><div class="btn-sm">Подробнее</div></div></div>
+        <div class="prod-card"><div class="img-ph" style="height:150px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-art">Арт. ЭМ-05</div><div class="prod-name">Электроизмерительный мост ЭМ-05</div><div class="prod-desc">Измерение сопротивления обмоток</div><div class="btn-sm">Подробнее</div></div></div>
+        <div class="prod-card"><div class="img-ph" style="height:150px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-art">Арт. ТС-01</div><div class="prod-name">Трассоискатель ТС-01</div><div class="prod-desc">Трассировка и поиск, 15 кГц</div><div class="btn-sm">Подробнее</div></div></div>
+      </div>
+      <div class="pag"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">3</div><div class="pg">…</div><div class="pg">6</div><div class="pg">›</div></div>
+    </div>
+  </div>
+</div>
+<div class="sec sec-mid"><div class="row" style="justify-content:space-between;align-items:center;"><div><div style="font-size:16px;font-weight:bold;color:#222;margin-bottom:6px;">Не нашли нужное оборудование?</div><div style="font-size:12px;color:#666;">Оставьте заявку — подберём под вашу задачу или изготовим по ТЗ</div></div><div class="btn">Оставить заявку</div></div></div>
+<div class="ftr"><div class="ftr-col" style="flex:0 0 210px;"><div class="logo-box" style="margin-bottom:10px;">ЭНЕРГОСКАН</div></div><div class="ftr-col"><div class="ftr-t">Каталог</div><a class="ftr-l">Лаборатории</a><a class="ftr-l">Установки</a><a class="ftr-l">Приборы</a></div><div class="ftr-col"><div class="ftr-t">Компания</div><a class="ftr-l">О заводе</a><a class="ftr-l">Услуги</a><a class="ftr-l">Контакты</a></div><div class="ftr-col"><div class="ftr-t">Контакты</div><div style="font-size:10px;color:#bbb;line-height:1.9;">8 800 101-19-46<br>sales1@energoskan.ru</div></div></div>
+<div class="ftr-b"><div class="ftr-copy">© 2026 Завод Энергоскан</div><div class="ftr-copy">Политика конфиденциальности</div></div>
+</div><!-- /page 2 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- СТРАНИЦА 3 · КАРТОЧКА ТОВАРА -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page" id="p3">
+<div class="page-marker">03 · КАРТОЧКА ТОВАРА</div>
+<div class="hdr"><div class="logo-block"><div class="logo-box">ЭНЕРГОСКАН</div><div class="logo-sub">Завод электротехнического оборудования</div></div><div class="nav-links"><span>О заводе</span><span class="on">Каталог</span><span>Услуги</span><span>Учебный центр</span><span>Новости</span><span>Контакты</span></div><div class="hdr-right"><div style="font-size:14px;font-weight:bold;color:#222;">8 800 101-19-46</div><div class="btn">Оставить заявку</div></div></div>
+<div class="bc">Главная / Каталог / Передвижные лаборатории / <span>ЭЛ-202</span></div>
+<div class="sec">
+  <div class="rowg" style="margin-bottom:36px;align-items:flex-start;">
+    <div style="flex:0 0 520px;">
+      <div class="img-ph" style="height:360px;margin-bottom:12px;">Главное фото</div>
+      <div class="row" style="gap:10px;">
+        <div class="img-ph" style="width:110px;height:80px;flex-shrink:0;">Фото 1</div>
+        <div class="img-ph" style="width:110px;height:80px;flex-shrink:0;">Фото 2</div>
+        <div class="img-ph" style="width:110px;height:80px;flex-shrink:0;">Фото 3</div>
+        <div class="img-ph" style="width:110px;height:80px;flex-shrink:0;">Фото 4</div>
+      </div>
+    </div>
+    <div class="f1">
+      <div style="font-size:10px;color:#ccc;margin-bottom:6px;">Арт. ЭЛ-202</div>
+      <div style="font-size:24px;font-weight:bold;color:#111;margin-bottom:14px;line-height:1.3;">Передвижная электротехническая лаборатория ЭЛ-202</div>
+      <div class="row" style="gap:8px;margin-bottom:18px;"><div class="badge-d">В наличии</div><div class="badge-g">Собственное производство</div></div>
+      <div style="font-size:12px;color:#444;line-height:1.8;margin-bottom:22px;">Передвижная электролаборатория на базе Ford Transit. Предназначена для испытаний кабельных линий, электрооборудования и трансформаторов напряжением до 110 кВ.</div>
+      <div style="border:1px solid #ccc;padding:16px;background:#f9f9f9;margin-bottom:22px;">
+        <div style="font-size:12px;font-weight:bold;color:#333;margin-bottom:12px;">Основные характеристики</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="font-size:11px;color:#bbb;">Базовый автомобиль</div><div style="font-size:11px;color:#333;">Ford Transit</div>
+          <div style="font-size:11px;color:#bbb;">Класс напряжения</div><div style="font-size:11px;color:#333;">до 110 кВ</div>
+          <div style="font-size:11px;color:#bbb;">Испытательное напряжение</div><div style="font-size:11px;color:#333;">до 100 кВ</div>
+          <div style="font-size:11px;color:#bbb;">Гарантия</div><div style="font-size:11px;color:#333;">24 месяца</div>
+        </div>
+      </div>
+      <div class="row" style="gap:10px;margin-bottom:12px;"><div class="btn">Оставить заявку</div><div class="btn-o">Скачать КП</div><div class="btn-o">Скачать паспорт</div></div>
+      <div style="font-size:11px;color:#bbb;">Стоимость по запросу. Срок изготовления: от 60 дней.</div>
+    </div>
+  </div>
+  <div class="tabs"><div class="tab on">Описание</div><div class="tab">Характеристики</div><div class="tab">Состав оборудования</div><div class="tab">Документация</div><div class="tab">Видео</div></div>
+  <div style="font-size:12px;color:#444;line-height:1.9;margin-bottom:18px;">Лаборатория ЭЛ-202 предназначена для испытаний и измерений в электроустановках напряжением до 110 кВ. Выполнена на базе Ford Transit с утеплённым кузовом и системой вентиляции. Оснащена высоковольтным трансформатором, регуляторами напряжения и контрольно-измерительными приборами.</div>
+  <div style="font-size:15px;font-weight:bold;color:#222;margin-bottom:12px;border-left:3px solid #ccc;padding-left:10px;">Технические характеристики</div>
+  <table style="margin-bottom:22px;">
+    <tr><th style="width:40%;">Параметр</th><th>Значение</th></tr>
+    <tr><td>Базовый автомобиль</td><td>Ford Transit Custom</td></tr>
+    <tr><td>Мощность генератора</td><td>10 кВА</td></tr>
+    <tr><td>Испытательное напряжение AC</td><td>до 100 кВ</td></tr>
+    <tr><td>Испытательное напряжение DC</td><td>до 140 кВ</td></tr>
+    <tr><td>Ток нагрузки</td><td>до 0.5 А</td></tr>
+    <tr><td>Рабочая температура</td><td>–40...+50 °C</td></tr>
+    <tr><td>Гарантийный срок</td><td>24 месяца</td></tr>
+  </table>
+</div>
+<div class="sec sec-gray"><div class="sec-h">Похожие товары</div><div class="g4"><div class="prod-card"><div class="img-ph" style="height:120px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-name">Передвижная ЭЛ-101</div><div class="prod-desc">До 35 кВ, ГАЗель NEXT</div><div class="btn-sm">Подробнее</div></div></div><div class="prod-card"><div class="img-ph" style="height:120px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-name">ЭЛ-303 на базе КамАЗ</div><div class="prod-desc">До 220 кВ, тяжёлый класс</div><div class="btn-sm">Подробнее</div></div></div><div class="prod-card"><div class="img-ph" style="height:120px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-name">Стационарная лаборатория</div><div class="prod-desc">Для испытательных центров</div><div class="btn-sm">Подробнее</div></div></div><div class="prod-card"><div class="img-ph" style="height:120px;border-bottom:1px solid #ccc;">Image</div><div class="prod-body"><div class="prod-name">Прицеп-лаборатория</div><div class="prod-desc">Прицеп к тягачу, до 110 кВ</div><div class="btn-sm">Подробнее</div></div></div></div></div>
+<div class="ftr"><div class="ftr-col" style="flex:0 0 210px;"><div class="logo-box" style="margin-bottom:10px;">ЭНЕРГОСКАН</div></div><div class="ftr-col"><div class="ftr-t">Каталог</div><a class="ftr-l">Лаборатории</a><a class="ftr-l">Установки</a></div><div class="ftr-col"><div class="ftr-t">Компания</div><a class="ftr-l">О заводе</a><a class="ftr-l">Контакты</a></div><div class="ftr-col"><div class="ftr-t">Контакты</div><div style="font-size:10px;color:#bbb;line-height:1.9;">8 800 101-19-46<br>sales1@energoskan.ru</div></div></div>
+<div class="ftr-b"><div class="ftr-copy">© 2026 Завод Энергоскан</div><div class="ftr-copy">Политика конфиденциальности</div></div>
+</div><!-- /page 3 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- СТРАНИЦА 4 · О ЗАВОДЕ -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page" id="p4">
+<div class="page-marker">04 · О ЗАВОДЕ</div>
+<div class="hdr"><div class="logo-block"><div class="logo-box">ЭНЕРГОСКАН</div><div class="logo-sub">Завод электротехнического оборудования</div></div><div class="nav-links"><span class="on">О заводе</span><span>Каталог</span><span>Услуги</span><span>Учебный центр</span><span>Новости</span><span>Контакты</span></div><div class="hdr-right"><div style="font-size:14px;font-weight:bold;color:#222;">8 800 101-19-46</div><div class="btn">Оставить заявку</div></div></div>
+<div class="bc">Главная / <span>О заводе</span></div>
+<div class="sec"><div class="rowg"><div class="f1"><div style="font-size:28px;font-weight:bold;color:#111;margin-bottom:14px;">О заводе Энергоскан</div><div style="font-size:12px;color:#444;line-height:1.8;margin-bottom:10px;">Завод «Энергоскан» — уральский производитель передвижных электротехнических лабораторий, высоковольтных испытательных установок и диагностических приборов.</div><div style="font-size:12px;color:#444;line-height:1.8;margin-bottom:10px;">Основан в Екатеринбурге. Специализируемся на разработке и производстве оборудования для испытаний, диагностики и технического обслуживания объектов электроэнергетики.</div><div style="font-size:12px;color:#444;line-height:1.8;">Мы объединяем инженерную экспертизу, производство, внедрение, обучение и техническую поддержку — заказчик получает готовое рабочее решение.</div></div><div style="flex:0 0 540px;"><div class="img-ph" style="height:260px;">Фото завода / производства</div></div></div></div>
+<div class="sec sec-gray"><div class="sec-h">Завод в цифрах</div><div class="g4"><div style="border:1px solid #ccc;background:#fff;padding:22px;text-align:center;"><div style="font-size:36px;font-weight:bold;color:#333;margin-bottom:6px;">12+</div><div style="font-size:11px;color:#bbb;">лет на рынке</div></div><div style="border:1px solid #ccc;background:#fff;padding:22px;text-align:center;"><div style="font-size:36px;font-weight:bold;color:#333;margin-bottom:6px;">500+</div><div style="font-size:11px;color:#bbb;">поставок по России и СНГ</div></div><div style="border:1px solid #ccc;background:#fff;padding:22px;text-align:center;"><div style="font-size:36px;font-weight:bold;color:#333;margin-bottom:6px;">40+</div><div style="font-size:11px;color:#bbb;">моделей оборудования</div></div><div style="border:1px solid #ccc;background:#fff;padding:22px;text-align:center;"><div style="font-size:36px;font-weight:bold;color:#333;margin-bottom:6px;">24 мес</div><div style="font-size:11px;color:#bbb;">гарантия на всю продукцию</div></div></div></div>
+<div class="sec"><div class="rowg" style="align-items:stretch;"><div style="flex:0 0 540px;"><div class="img-ph" style="height:100%;min-height:220px;">Фото производственного цеха</div></div><div class="f1"><div class="sec-h">Производство</div><div style="font-size:12px;color:#444;line-height:1.8;margin-bottom:16px;">Собственная производственная база в Екатеринбурге. Полный цикл: конструкторская разработка, металлообработка, сборка, монтаж, испытания готовых изделий.</div><div style="display:flex;flex-direction:column;gap:10px;"><div class="row" style="gap:10px;align-items:flex-start;"><div class="dot"></div><div style="font-size:12px;color:#444;">Конструкторское бюро и НИОКР</div></div><div class="row" style="gap:10px;align-items:flex-start;"><div class="dot"></div><div style="font-size:12px;color:#444;">Металлообрабатывающий цех</div></div><div class="row" style="gap:10px;align-items:flex-start;"><div class="dot"></div><div style="font-size:12px;color:#444;">Сборочный цех</div></div><div class="row" style="gap:10px;align-items:flex-start;"><div class="dot"></div><div style="font-size:12px;color:#444;">Испытательный стенд</div></div><div class="row" style="gap:10px;align-items:flex-start;"><div class="dot"></div><div style="font-size:12px;color:#444;">Склад готовой продукции</div></div></div></div></div></div>
+<div class="sec sec-gray"><div class="sec-h">Сертификаты и документация</div><div class="g4"><div style="border:1px solid #ccc;background:#fff;padding:14px;text-align:center;"><div class="img-ph" style="height:140px;margin-bottom:8px;">Сертификат 1</div><div style="font-size:11px;color:#555;">ISO 9001:2015</div></div><div style="border:1px solid #ccc;background:#fff;padding:14px;text-align:center;"><div class="img-ph" style="height:140px;margin-bottom:8px;">Сертификат 2</div><div style="font-size:11px;color:#555;">Свидетельство о регистрации</div></div><div style="border:1px solid #ccc;background:#fff;padding:14px;text-align:center;"><div class="img-ph" style="height:140px;margin-bottom:8px;">Сертификат 3</div><div style="font-size:11px;color:#555;">Декларация соответствия</div></div><div style="border:1px solid #ccc;background:#fff;padding:14px;text-align:center;"><div class="img-ph" style="height:140px;margin-bottom:8px;">Сертификат 4</div><div style="font-size:11px;color:#555;">Тип средства измерений</div></div></div></div>
+<div class="sec"><div class="sec-h">Руководство</div><div class="g4"><div style="border:1px solid #ccc;padding:18px;text-align:center;"><div class="img-ph" style="width:100px;height:100px;border-radius:50%;margin:0 auto 12px;">Фото</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:4px;">Иванов А.В.</div><div style="font-size:11px;color:#bbb;">Генеральный директор</div></div><div style="border:1px solid #ccc;padding:18px;text-align:center;"><div class="img-ph" style="width:100px;height:100px;border-radius:50%;margin:0 auto 12px;">Фото</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:4px;">Петров С.Н.</div><div style="font-size:11px;color:#bbb;">Главный инженер</div></div><div style="border:1px solid #ccc;padding:18px;text-align:center;"><div class="img-ph" style="width:100px;height:100px;border-radius:50%;margin:0 auto 12px;">Фото</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:4px;">Кузнецова М.В.</div><div style="font-size:11px;color:#bbb;">Руководитель КБ</div></div><div style="border:1px solid #ccc;padding:18px;text-align:center;"><div class="img-ph" style="width:100px;height:100px;border-radius:50%;margin:0 auto 12px;">Фото</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:4px;">Сидоров Д.А.</div><div style="font-size:11px;color:#bbb;">Директор по продажам</div></div></div></div>
+<div class="sec sec-gray"><div class="sec-h">Нам доверяют</div><div class="g6"><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div><div class="img-ph" style="height:60px;">Logo</div></div></div>
+<div class="ftr"><div class="ftr-col" style="flex:0 0 210px;"><div class="logo-box" style="margin-bottom:10px;">ЭНЕРГОСКАН</div></div><div class="ftr-col"><div class="ftr-t">Меню</div><a class="ftr-l">О заводе</a><a class="ftr-l">Каталог</a><a class="ftr-l">Услуги</a></div><div class="ftr-col"><div class="ftr-t">Контакты</div><div style="font-size:10px;color:#bbb;line-height:1.9;">8 800 101-19-46<br>sales1@energoskan.ru</div></div></div>
+<div class="ftr-b"><div class="ftr-copy">© 2026 Завод Энергоскан</div><div class="ftr-copy">Политика конфиденциальности</div></div>
+</div><!-- /page 4 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- СТРАНИЦА 5 · УСЛУГИ -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page" id="p5">
+<div class="page-marker">05 · УСЛУГИ</div>
+<div class="hdr"><div class="logo-block"><div class="logo-box">ЭНЕРГОСКАН</div><div class="logo-sub">Завод электротехнического оборудования</div></div><div class="nav-links"><span>О заводе</span><span>Каталог</span><span class="on">Услуги</span><span>Учебный центр</span><span>Новости</span><span>Контакты</span></div><div class="hdr-right"><div style="font-size:14px;font-weight:bold;color:#222;">8 800 101-19-46</div><div class="btn">Оставить заявку</div></div></div>
+<div class="bc">Главная / <span>Услуги</span></div>
+<div class="sec">
+  <div style="font-size:28px;font-weight:bold;color:#111;margin-bottom:8px;">Услуги</div>
+  <div style="font-size:13px;color:#888;margin-bottom:30px;">Полный цикл поддержки — от подбора до сервисного обслуживания</div>
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    <div style="border:1px solid #ccc;background:#fff;display:flex;"><div style="width:8px;background:#888;flex-shrink:0;"></div><div style="padding:20px 24px;flex:1;"><div style="font-size:16px;font-weight:bold;color:#222;margin-bottom:8px;">Проектирование решений</div><div style="font-size:12px;color:#444;line-height:1.7;margin-bottom:10px;">Разрабатываем техническое задание, формируем состав оборудования, согласовываем с заказчиком конфигурацию под конкретные условия эксплуатации.</div><div class="link-sm">Подробнее →</div></div><div style="flex:0 0 150px;border-left:1px solid #eee;display:flex;align-items:center;justify-content:center;"><div class="icon-ph" style="width:64px;height:64px;"></div></div></div>
+    <div style="border:1px solid #ccc;background:#fff;display:flex;"><div style="width:8px;background:#888;flex-shrink:0;"></div><div style="padding:20px 24px;flex:1;"><div style="font-size:16px;font-weight:bold;color:#222;margin-bottom:8px;">Подбор оборудования</div><div style="font-size:12px;color:#444;line-height:1.7;margin-bottom:10px;">Консультация инженера, анализ задачи заказчика, подготовка коммерческого предложения с обоснованием выбора модели.</div><div class="link-sm">Подробнее →</div></div><div style="flex:0 0 150px;border-left:1px solid #eee;display:flex;align-items:center;justify-content:center;"><div class="icon-ph" style="width:64px;height:64px;"></div></div></div>
+    <div style="border:1px solid #ccc;background:#fff;display:flex;"><div style="width:8px;background:#888;flex-shrink:0;"></div><div style="padding:20px 24px;flex:1;"><div style="font-size:16px;font-weight:bold;color:#222;margin-bottom:8px;">Пусконаладка</div><div style="font-size:12px;color:#444;line-height:1.7;margin-bottom:10px;">Выезд специалиста на объект заказчика, монтаж, настройка и первичная проверка оборудования. Сдача в эксплуатацию с подписанием акта.</div><div class="link-sm">Подробнее →</div></div><div style="flex:0 0 150px;border-left:1px solid #eee;display:flex;align-items:center;justify-content:center;"><div class="icon-ph" style="width:64px;height:64px;"></div></div></div>
+    <div style="border:1px solid #ccc;background:#fff;display:flex;"><div style="width:8px;background:#888;flex-shrink:0;"></div><div style="padding:20px 24px;flex:1;"><div style="font-size:16px;font-weight:bold;color:#222;margin-bottom:8px;">Испытания и диагностика</div><div style="font-size:12px;color:#444;line-height:1.7;margin-bottom:10px;">Проведение испытаний электрооборудования с использованием собственных лабораторий. Выдача протоколов испытаний.</div><div class="link-sm">Подробнее →</div></div><div style="flex:0 0 150px;border-left:1px solid #eee;display:flex;align-items:center;justify-content:center;"><div class="icon-ph" style="width:64px;height:64px;"></div></div></div>
+    <div style="border:1px solid #ccc;background:#fff;display:flex;"><div style="width:8px;background:#888;flex-shrink:0;"></div><div style="padding:20px 24px;flex:1;"><div style="font-size:16px;font-weight:bold;color:#222;margin-bottom:8px;">Обучение персонала</div><div style="font-size:12px;color:#444;line-height:1.7;margin-bottom:10px;">Обучение сотрудников заказчика работе с оборудованием. Практические занятия при учебно-техническом центре или на объекте.</div><div class="link-sm">Подробнее →</div></div><div style="flex:0 0 150px;border-left:1px solid #eee;display:flex;align-items:center;justify-content:center;"><div class="icon-ph" style="width:64px;height:64px;"></div></div></div>
+    <div style="border:1px solid #ccc;background:#fff;display:flex;"><div style="width:8px;background:#888;flex-shrink:0;"></div><div style="padding:20px 24px;flex:1;"><div style="font-size:16px;font-weight:bold;color:#222;margin-bottom:8px;">Сервисное обслуживание</div><div style="font-size:12px;color:#444;line-height:1.7;margin-bottom:10px;">Гарантийный и постгарантийный ремонт, техническое обслуживание, периодические поверки, запасные части.</div><div class="link-sm">Подробнее →</div></div><div style="flex:0 0 150px;border-left:1px solid #eee;display:flex;align-items:center;justify-content:center;"><div class="icon-ph" style="width:64px;height:64px;"></div></div></div>
+  </div>
+</div>
+<div class="sec sec-gray"><div class="sec-h">Как мы работаем</div><div class="row"><div class="step"><div class="step-n">01</div><div style="font-size:12px;font-weight:bold;color:#222;">Получаем заявку</div></div><div class="step"><div class="step-n">02</div><div style="font-size:12px;font-weight:bold;color:#222;">Уточняем задачу</div></div><div class="step"><div class="step-n">03</div><div style="font-size:12px;font-weight:bold;color:#222;">Подбираем решение</div></div><div class="step"><div class="step-n">04</div><div style="font-size:12px;font-weight:bold;color:#222;">Производим и поставляем</div></div><div class="step"><div class="step-n">05</div><div style="font-size:12px;font-weight:bold;color:#222;">Запускаем и сопровождаем</div></div></div></div>
+<div class="sec sec-mid"><div class="row" style="justify-content:space-between;align-items:center;"><div><div style="font-size:16px;font-weight:bold;color:#222;margin-bottom:6px;">Нужна консультация специалиста?</div><div style="font-size:12px;color:#666;">Оставьте заявку — перезвоним и разберём вашу задачу</div></div><div class="row" style="gap:10px;"><input placeholder="Телефон" style="width:220px;"><div class="btn">Перезвоните мне</div></div></div></div>
+<div class="ftr"><div class="ftr-col" style="flex:0 0 210px;"><div class="logo-box" style="margin-bottom:10px;">ЭНЕРГОСКАН</div></div><div class="ftr-col"><div class="ftr-t">Меню</div><a class="ftr-l">О заводе</a><a class="ftr-l">Каталог</a><a class="ftr-l">Услуги</a></div><div class="ftr-col"><div class="ftr-t">Контакты</div><div style="font-size:10px;color:#bbb;line-height:1.9;">8 800 101-19-46<br>sales1@energoskan.ru</div></div></div>
+<div class="ftr-b"><div class="ftr-copy">© 2026 Завод Энергоскан</div></div>
+</div><!-- /page 5 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- СТРАНИЦА 6 · УЧЕБНЫЙ ЦЕНТР -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page" id="p6">
+<div class="page-marker">06 · УЧЕБНЫЙ ЦЕНТР</div>
+<div class="hdr"><div class="logo-block"><div class="logo-box">ЭНЕРГОСКАН</div><div class="logo-sub">Завод электротехнического оборудования</div></div><div class="nav-links"><span>О заводе</span><span>Каталог</span><span>Услуги</span><span class="on">Учебный центр</span><span>Новости</span><span>Контакты</span></div><div class="hdr-right"><div style="font-size:14px;font-weight:bold;color:#222;">8 800 101-19-46</div><div class="btn">Оставить заявку</div></div></div>
+<div class="bc">Главная / <span>Учебный центр</span></div>
+<div class="sec"><div class="rowg"><div class="f1"><div style="font-size:28px;font-weight:bold;color:#111;margin-bottom:14px;">Учебно-технический центр</div><div style="font-size:12px;color:#444;line-height:1.8;margin-bottom:10px;">Учебно-технический центр «Энергоскан» проводит обучение специалистов по эксплуатации, испытаниям, диагностике и применению электротехнического оборудования.</div><div style="font-size:12px;color:#444;line-height:1.8;margin-bottom:22px;">Занятия проводятся на реальном оборудовании. После обучения выдаётся удостоверение установленного образца.</div><div class="btn">Записаться на обучение</div></div><div style="flex:0 0 540px;"><div class="img-ph" style="height:240px;">Фото аудитории / занятий</div></div></div></div>
+<div class="sec sec-gray">
+  <div class="sec-h">Программы обучения</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div style="border:1px solid #ccc;background:#fff;padding:18px 22px;"><div class="row" style="justify-content:space-between;align-items:flex-start;"><div class="f1"><div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:6px;">Испытания и диагностика силовых трансформаторов</div><div style="font-size:11px;color:#666;line-height:1.6;margin-bottom:8px;">Теория и практика испытаний трансформаторов: измерение tgδ, сопротивления обмоток, ток ХХ и КЗ</div><div class="row" style="gap:20px;"><div style="font-size:10px;color:#bbb;">Длительность: 2 дня</div><div style="font-size:10px;color:#bbb;">Формат: очно</div><div style="font-size:10px;color:#bbb;">Место: Екатеринбург</div></div></div><div class="btn-sm" style="margin-left:18px;white-space:nowrap;">Записаться</div></div></div>
+    <div style="border:1px solid #ccc;background:#fff;padding:18px 22px;"><div class="row" style="justify-content:space-between;align-items:flex-start;"><div class="f1"><div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:6px;">Поиск повреждений кабельных линий</div><div style="font-size:11px;color:#666;line-height:1.6;margin-bottom:8px;">Методы поиска: рефлектометрия, прожиг, акустический метод. Работа с оборудованием Энергоскан</div><div class="row" style="gap:20px;"><div style="font-size:10px;color:#bbb;">Длительность: 3 дня</div><div style="font-size:10px;color:#bbb;">Формат: очно / выездной</div></div></div><div class="btn-sm" style="margin-left:18px;white-space:nowrap;">Записаться</div></div></div>
+    <div style="border:1px solid #ccc;background:#fff;padding:18px 22px;"><div class="row" style="justify-content:space-between;align-items:flex-start;"><div class="f1"><div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:6px;">Работа с передвижной электролабораторией</div><div style="font-size:11px;color:#666;line-height:1.6;margin-bottom:8px;">Практическое освоение работы в составе передвижной электролаборатории, документирование результатов</div><div class="row" style="gap:20px;"><div style="font-size:10px;color:#bbb;">Длительность: 1 день</div><div style="font-size:10px;color:#bbb;">Формат: очно</div></div></div><div class="btn-sm" style="margin-left:18px;white-space:nowrap;">Записаться</div></div></div>
+    <div style="border:1px solid #ccc;background:#fff;padding:18px 22px;"><div class="row" style="justify-content:space-between;align-items:flex-start;"><div class="f1"><div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:6px;">Тепловизионная диагностика электрооборудования</div><div style="font-size:11px;color:#666;line-height:1.6;margin-bottom:8px;">Основы термографии, работа с тепловизором, обработка и интерпретация данных</div><div class="row" style="gap:20px;"><div style="font-size:10px;color:#bbb;">Длительность: 2 дня</div><div style="font-size:10px;color:#bbb;">Формат: очно</div></div></div><div class="btn-sm" style="margin-left:18px;white-space:nowrap;">Записаться</div></div></div>
+    <div style="border:1px solid #ccc;background:#fff;padding:18px 22px;"><div class="row" style="justify-content:space-between;align-items:flex-start;"><div class="f1"><div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:6px;">Школа операторов БПЛА TerraDrones</div><div style="font-size:11px;color:#666;line-height:1.6;margin-bottom:8px;">Базовый курс пилота, картографирование, аэросъёмка, тепловизионная диагностика с беспилотников</div><div class="row" style="gap:20px;"><div style="font-size:10px;color:#bbb;">Длительность: 5 дней</div><div style="font-size:10px;color:#bbb;">Формат: очно</div></div></div><div class="btn-sm" style="margin-left:18px;white-space:nowrap;">Записаться</div></div></div>
+  </div>
+</div>
+<div class="sec sec-mid"><div class="rowg"><div class="f1"><div class="sec-h">Записаться на обучение</div><div style="font-size:12px;color:#555;line-height:1.7;">Оставьте заявку — уточним доступные даты и программу, подходящую для ваших задач.</div></div><div class="f1" style="display:flex;flex-direction:column;gap:10px;"><input placeholder="Имя"><input placeholder="Организация"><input placeholder="Телефон"><select><option>Выберите программу обучения</option><option>Испытания силовых трансформаторов</option><option>Поиск повреждений кабельных линий</option><option>Работа с электролабораторией</option><option>Тепловизионная диагностика</option><option>Школа БПЛА TerraDrones</option></select><div class="btn">Отправить заявку</div></div></div></div>
+<div class="ftr"><div class="ftr-col" style="flex:0 0 210px;"><div class="logo-box" style="margin-bottom:10px;">ЭНЕРГОСКАН</div></div><div class="ftr-col"><div class="ftr-t">Меню</div><a class="ftr-l">О заводе</a><a class="ftr-l">Каталог</a><a class="ftr-l">Учебный центр</a></div><div class="ftr-col"><div class="ftr-t">Контакты</div><div style="font-size:10px;color:#bbb;line-height:1.9;">8 800 101-19-46<br>sales1@energoskan.ru</div></div></div>
+<div class="ftr-b"><div class="ftr-copy">© 2026 Завод Энергоскан</div></div>
+</div><!-- /page 6 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- СТРАНИЦА 7 · НОВОСТИ (СПИСОК) -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page" id="p7">
+<div class="page-marker">07 · НОВОСТИ — СПИСОК</div>
+<div class="hdr"><div class="logo-block"><div class="logo-box">ЭНЕРГОСКАН</div><div class="logo-sub">Завод электротехнического оборудования</div></div><div class="nav-links"><span>О заводе</span><span>Каталог</span><span>Услуги</span><span>Учебный центр</span><span class="on">Новости</span><span>Контакты</span></div><div class="hdr-right"><div style="font-size:14px;font-weight:bold;color:#222;">8 800 101-19-46</div><div class="btn">Оставить заявку</div></div></div>
+<div class="bc">Главная / <span>Новости и статьи</span></div>
+<div class="sec">
+  <div style="font-size:28px;font-weight:bold;color:#111;margin-bottom:22px;">Новости и статьи</div>
+  <div class="tabs"><div class="tab on">Все</div><div class="tab">Новости компании</div><div class="tab">Полезные статьи</div><div class="tab">Вебинары</div></div>
+  <!-- Крупная карточка -->
+  <div style="border:1px solid #ccc;background:#fff;display:flex;margin-bottom:16px;">
+    <div class="img-ph" style="width:420px;flex-shrink:0;min-height:220px;">Главное фото</div>
+    <div style="padding:22px 26px;">
+      <div style="font-size:10px;color:#bbb;margin-bottom:6px;">26 марта 2026 · Полезные статьи</div>
+      <div style="font-size:20px;font-weight:bold;color:#222;margin-bottom:12px;line-height:1.3;">Измерение диэлектрических параметров: эксплуатация приборов Тангенс-10R и Тангенс-12</div>
+      <div style="font-size:12px;color:#555;line-height:1.7;margin-bottom:16px;">Измерение тангенса угла диэлектрических потерь — обязательная процедура при испытаниях силовых трансформаторов. Разбираем практические нюансы работы с приборами на действующей подстанции.</div>
+      <div class="link-sm">Читать статью →</div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="news-card"><div class="img-ph" style="height:140px;border-bottom:1px solid #ccc;">Image</div><div class="news-body"><div style="font-size:10px;color:#bbb;margin-bottom:4px;">10 марта 2026</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;line-height:1.3;">Измерение сопротивления обмоток постоянному току</div><div style="font-size:11px;color:#888;margin-bottom:8px;line-height:1.5;">Почему простой замер даёт ложные результаты...</div><div class="link-sm">Читать →</div></div></div>
+    <div class="news-card"><div class="img-ph" style="height:140px;border-bottom:1px solid #ccc;">Image</div><div class="news-body"><div style="font-size:10px;color:#bbb;margin-bottom:4px;">6 марта 2026</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;line-height:1.3;">С международным женским днём 8 марта!</div><div style="font-size:11px;color:#888;margin-bottom:8px;line-height:1.5;">Поздравляем с наступающим праздником...</div><div class="link-sm">Читать →</div></div></div>
+    <div class="news-card"><div class="img-ph" style="height:140px;border-bottom:1px solid #ccc;">Image</div><div class="news-body"><div style="font-size:10px;color:#bbb;margin-bottom:4px;">15 февраля 2026</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;line-height:1.3;">Новинки каталога 2026: высоковольтные установки</div><div style="font-size:11px;color:#888;margin-bottom:8px;line-height:1.5;">В каталог добавлены новые модели...</div><div class="link-sm">Читать →</div></div></div>
+    <div class="news-card"><div class="img-ph" style="height:140px;border-bottom:1px solid #ccc;">Image</div><div class="news-body"><div style="font-size:10px;color:#bbb;margin-bottom:4px;">2 февраля 2026</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;line-height:1.3;">Итоги поставок 2025 года</div><div style="font-size:11px;color:#888;margin-bottom:8px;line-height:1.5;">Рекордный год по числу отгруженных лабораторий...</div><div class="link-sm">Читать →</div></div></div>
+    <div class="news-card"><div class="img-ph" style="height:140px;border-bottom:1px solid #ccc;">Image</div><div class="news-body"><div style="font-size:10px;color:#bbb;margin-bottom:4px;">20 января 2026</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;line-height:1.3;">Вебинар: применение рефлектометров</div><div style="font-size:11px;color:#888;margin-bottom:8px;line-height:1.5;">Запись вебинара доступна на YouTube...</div><div class="link-sm">Читать →</div></div></div>
+    <div class="news-card"><div class="img-ph" style="height:140px;border-bottom:1px solid #ccc;">Image</div><div class="news-body"><div style="font-size:10px;color:#bbb;margin-bottom:4px;">12 января 2026</div><div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:6px;line-height:1.3;">Энергоскан на выставке Электро-2025</div><div style="font-size:11px;color:#888;margin-bottom:8px;line-height:1.5;">Новые разработки на отраслевой выставке...</div><div class="link-sm">Читать →</div></div></div>
+  </div>
+  <div class="pag"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">3</div><div class="pg">›</div></div>
+</div>
+<div class="ftr"><div class="ftr-col" style="flex:0 0 210px;"><div class="logo-box" style="margin-bottom:10px;">ЭНЕРГОСКАН</div></div><div class="ftr-col"><div class="ftr-t">Меню</div><a class="ftr-l">О заводе</a><a class="ftr-l">Каталог</a><a class="ftr-l">Новости</a></div><div class="ftr-col"><div class="ftr-t">Контакты</div><div style="font-size:10px;color:#bbb;line-height:1.9;">8 800 101-19-46<br>sales1@energoskan.ru</div></div></div>
+<div class="ftr-b"><div class="ftr-copy">© 2026 Завод Энергоскан</div></div>
+</div><!-- /page 7 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- СТРАНИЦА 8 · СТАТЬЯ -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page" id="p8">
+<div class="page-marker">08 · СТАТЬЯ</div>
+<div class="hdr"><div class="logo-block"><div class="logo-box">ЭНЕРГОСКАН</div><div class="logo-sub">Завод электротехнического оборудования</div></div><div class="nav-links"><span>О заводе</span><span>Каталог</span><span>Услуги</span><span>Учебный центр</span><span class="on">Новости</span><span>Контакты</span></div><div class="hdr-right"><div style="font-size:14px;font-weight:bold;color:#222;">8 800 101-19-46</div><div class="btn">Оставить заявку</div></div></div>
+<div class="bc">Главная / Новости / <span>Измерение диэлектрических параметров...</span></div>
+<div class="sec">
+  <div class="rowg" style="align-items:flex-start;">
+    <div class="f1">
+      <div style="font-size:10px;color:#bbb;margin-bottom:8px;">26 марта 2026 · Полезные статьи</div>
+      <div style="font-size:26px;font-weight:bold;color:#111;margin-bottom:18px;line-height:1.3;">Измерение диэлектрических параметров: эксплуатация приборов Тангенс-10R и Тангенс-12</div>
+      <div class="img-ph" style="height:300px;margin-bottom:22px;">Главное фото статьи</div>
+      <div style="font-size:12px;color:#444;line-height:1.9;margin-bottom:18px;">Измерение тангенса угла диэлектрических потерь (tgδ) и ёмкости изоляции — обязательная процедура при периодических, приёмо-сдаточных и пусконаладочных испытаниях силовых трансформаторов и вводов классом напряжения 110 кВ и выше.</div>
+      <div style="font-size:17px;font-weight:bold;color:#222;margin-bottom:10px;border-left:4px solid #ccc;padding-left:12px;">Принцип работы прибора</div>
+      <div style="font-size:12px;color:#444;line-height:1.9;margin-bottom:18px;">Прибор Тангенс-10R реализует метод мостовой схемы Шеринга. Испытательное напряжение подаётся на объект, измерительная схема фиксирует активную и реактивную составляющие тока утечки изоляции.</div>
+      <div class="img-ph" style="height:180px;margin-bottom:22px;">Схема / иллюстрация</div>
+      <div style="font-size:17px;font-weight:bold;color:#222;margin-bottom:10px;border-left:4px solid #ccc;padding-left:12px;">Типичные ошибки при измерении</div>
+      <div style="font-size:12px;color:#444;line-height:1.9;margin-bottom:18px;">Наиболее распространённые ошибки связаны с неправильным заземлением схемы, влиянием помех промышленной частоты и несоблюдением температурных условий при измерениях.</div>
+      <div style="font-size:17px;font-weight:bold;color:#222;margin-bottom:10px;border-left:4px solid #ccc;padding-left:12px;">Выводы</div>
+      <div style="font-size:12px;color:#444;line-height:1.9;margin-bottom:26px;">Правильное применение приборов Тангенс-10R и Тангенс-12 позволяет получить достоверные данные о состоянии изоляции. Соблюдение методики и учёт внешних факторов — ключевые условия точного измерения.</div>
+      <div class="row" style="justify-content:space-between;border-top:1px solid #eee;padding-top:16px;"><div class="link-sm">← Предыдущая статья</div><div class="link-sm">Следующая статья →</div></div>
+    </div>
+    <!-- Сайдбар -->
+    <div style="width:300px;flex-shrink:0;margin-left:28px;">
+      <div style="border:1px solid #ccc;padding:18px;margin-bottom:18px;">
+        <div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:14px;">Связанное оборудование</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="border:1px solid #eee;padding:12px;"><div class="img-ph" style="height:70px;margin-bottom:8px;">Image</div><div style="font-size:12px;font-weight:bold;color:#222;margin-bottom:4px;">Тангенс-10R</div><div class="link-sm">Подробнее →</div></div>
+          <div style="border:1px solid #eee;padding:12px;"><div class="img-ph" style="height:70px;margin-bottom:8px;">Image</div><div style="font-size:12px;font-weight:bold;color:#222;margin-bottom:4px;">Тангенс-12</div><div class="link-sm">Подробнее →</div></div>
+        </div>
+      </div>
+      <div style="border:1px solid #ccc;padding:18px;">
+        <div style="font-size:13px;font-weight:bold;color:#222;margin-bottom:14px;">Другие статьи</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="border-bottom:1px solid #eee;padding-bottom:12px;"><div style="font-size:12px;font-weight:bold;color:#333;margin-bottom:3px;line-height:1.3;">Измерение сопротивления обмоток постоянному току</div><div style="font-size:10px;color:#bbb;">10 марта 2026</div></div>
+          <div style="border-bottom:1px solid #eee;padding-bottom:12px;"><div style="font-size:12px;font-weight:bold;color:#333;margin-bottom:3px;line-height:1.3;">Применение рефлектометров для поиска повреждений</div><div style="font-size:10px;color:#bbb;">20 января 2026</div></div>
+          <div><div style="font-size:12px;font-weight:bold;color:#333;margin-bottom:3px;line-height:1.3;">Тепловизионная диагностика трансформаторов</div><div style="font-size:10px;color:#bbb;">5 января 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ftr"><div class="ftr-col" style="flex:0 0 210px;"><div class="logo-box" style="margin-bottom:10px;">ЭНЕРГОСКАН</div></div><div class="ftr-col"><div class="ftr-t">Меню</div><a class="ftr-l">О заводе</a><a class="ftr-l">Каталог</a><a class="ftr-l">Новости</a></div><div class="ftr-col"><div class="ftr-t">Контакты</div><div style="font-size:10px;color:#bbb;line-height:1.9;">8 800 101-19-46<br>sales1@energoskan.ru</div></div></div>
+<div class="ftr-b"><div class="ftr-copy">© 2026 Завод Энергоскан</div></div>
+</div><!-- /page 8 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- СТРАНИЦА 9 · КОНТАКТЫ -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page" id="p9">
+<div class="page-marker">09 · КОНТАКТЫ</div>
+<div class="hdr"><div class="logo-block"><div class="logo-box">ЭНЕРГОСКАН</div><div class="logo-sub">Завод электротехнического оборудования</div></div><div class="nav-links"><span>О заводе</span><span>Каталог</span><span>Услуги</span><span>Учебный центр</span><span>Новости</span><span class="on">Контакты</span></div><div class="hdr-right"><div style="font-size:14px;font-weight:bold;color:#222;">8 800 101-19-46</div><div class="btn">Оставить заявку</div></div></div>
+<div class="bc">Главная / <span>Контакты</span></div>
+<div class="sec">
+  <div style="font-size:28px;font-weight:bold;color:#111;margin-bottom:26px;">Контакты</div>
+  <div class="rowg" style="margin-bottom:26px;align-items:flex-start;">
+    <div class="f1">
+      <div style="border:1px solid #ccc;padding:22px;background:#f9f9f9;margin-bottom:16px;">
+        <div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:16px;">Офис и производство</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row" style="gap:12px;align-items:flex-start;"><div class="icon-ph" style="width:18px;height:18px;margin-top:1px;flex-shrink:0;"></div><div style="font-size:12px;color:#444;">г. Екатеринбург, ул. Шейнкмана, д. 9, оф. 81</div></div>
+          <div class="row" style="gap:12px;align-items:center;"><div class="icon-ph" style="width:18px;height:18px;flex-shrink:0;"></div><div style="font-size:15px;font-weight:bold;color:#222;">8 800 101-19-46</div></div>
+          <div class="row" style="gap:12px;align-items:center;"><div class="icon-ph" style="width:18px;height:18px;flex-shrink:0;"></div><div style="font-size:12px;color:#444;">+7 (343) 318-01-52</div></div>
+          <div class="row" style="gap:12px;align-items:center;"><div class="icon-ph" style="width:18px;height:18px;flex-shrink:0;"></div><div style="font-size:12px;color:#444;">sales1@energoskan.ru</div></div>
+          <div class="row" style="gap:12px;align-items:center;"><div class="icon-ph" style="width:18px;height:18px;flex-shrink:0;"></div><div style="font-size:12px;color:#444;">Пн–Пт, 9:00–18:00 (МСК+2)</div></div>
+        </div>
+      </div>
+      <div style="border:1px solid #ccc;padding:22px;background:#f9f9f9;">
+        <div style="font-size:14px;font-weight:bold;color:#222;margin-bottom:16px;">Отделы</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">Отдел продаж</div><div style="font-size:12px;color:#333;">sales1@energoskan.ru</div></div>
+          <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">Сервисная служба</div><div style="font-size:12px;color:#333;">service@energoskan.ru</div></div>
+          <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">Учебный центр</div><div style="font-size:12px;color:#333;">utc@energoskan.ru</div></div>
+          <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">Пресс-служба</div><div style="font-size:12px;color:#333;">pr@energoskan.ru</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:0 0 620px;"><div class="img-ph" style="height:360px;">Карта — г. Екатеринбург</div></div>
+  </div>
+  <!-- Форма -->
+  <div class="sec-mid" style="padding:24px;border:1px solid #ccc;">
+    <div class="rowg">
+      <div class="f1"><div class="sec-h">Написать нам</div><div style="font-size:12px;color:#555;line-height:1.7;">Оставьте сообщение — ответим в течение рабочего дня</div></div>
+      <div class="f1" style="display:flex;flex-direction:column;gap:10px;"><div class="row" style="gap:10px;"><input placeholder="Имя" style="flex:1;"><input placeholder="Телефон" style="flex:1;"></div><input placeholder="Email"><textarea style="height:80px;" placeholder="Сообщение"></textarea><div class="row" style="align-items:center;gap:14px;"><div class="btn">Отправить</div><div style="font-size:10px;color:#888;line-height:1.5;">Нажимая кнопку, вы соглашаетесь<br>на обработку персональных данных</div></div></div>
+    </div>
+  </div>
+</div>
+<div class="sec sec-gray">
+  <div class="sec-h" style="font-size:15px;">Реквизиты</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+    <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">Полное наименование</div><div style="font-size:12px;color:#333;">ООО «Завод Энергоскан»</div></div>
+    <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">ИНН / КПП</div><div style="font-size:12px;color:#333;">ХXXXXXXXXX / ХXXXXXXXX</div></div>
+    <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">ОГРН</div><div style="font-size:12px;color:#333;">ХXXXXXXXXXXXXX</div></div>
+    <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">Юридический адрес</div><div style="font-size:12px;color:#333;">620000, г. Екатеринбург, ул. Шейнкмана, д. 9</div></div>
+    <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">Расчётный счёт</div><div style="font-size:12px;color:#333;">ХXXXXXXXXXXXXXXXXXXX</div></div>
+    <div><div style="font-size:10px;color:#bbb;margin-bottom:4px;">Банк</div><div style="font-size:12px;color:#333;">ХXXXXXXXXXXXXXXXXXXXXXXXXXX</div></div>
+  </div>
+</div>
+<div class="ftr">
+  <div class="ftr-col" style="flex:0 0 210px;"><div class="logo-box" style="margin-bottom:10px;">ЭНЕРГОСКАН</div><div style="font-size:10px;color:#bbb;line-height:1.6;">Завод электротехнического оборудования</div></div>
+  <div class="ftr-col"><div class="ftr-t">Меню</div><a class="ftr-l">О заводе</a><a class="ftr-l">Каталог</a><a class="ftr-l">Услуги</a><a class="ftr-l">Учебный центр</a><a class="ftr-l">Новости</a><a class="ftr-l">Контакты</a></div>
+  <div class="ftr-col"><div class="ftr-t">Контакты</div><div style="font-size:10px;color:#bbb;line-height:1.9;">г. Екатеринбург<br>8 800 101-19-46<br>sales1@energoskan.ru</div></div>
+  <div class="ftr-col"><div class="ftr-t">Соцсети</div><div class="row" style="gap:6px;"><div class="rect-ph" style="width:30px;height:30px;border-radius:3px;"></div><div class="rect-ph" style="width:30px;height:30px;border-radius:3px;"></div><div class="rect-ph" style="width:30px;height:30px;border-radius:3px;"></div><div class="rect-ph" style="width:30px;height:30px;border-radius:3px;"></div></div></div>
+</div>
+<div class="ftr-b"><div class="ftr-copy">© 2026 Завод Энергоскан. Все права защищены.</div><div class="ftr-copy">Политика конфиденциальности</div></div>
+</div><!-- /page 9 -->
+
+</body>
+</html>
